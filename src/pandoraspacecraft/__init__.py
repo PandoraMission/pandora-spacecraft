@@ -1,10 +1,11 @@
 # Standard library
 import os  # noqa
+from pathlib import Path  # noqa
 
 from astropy.config import get_cache_dir
 
 PACKAGEDIR = os.path.abspath(os.path.dirname(__file__))
-CACHEDIR = get_cache_dir("pandoraspacecraft") + "/download/url/"
+CACHEDIR = str(Path(get_cache_dir("pandoraspacecraft")) / "download" / "url") + os.sep
 TEST_MODE = False
 
 
@@ -37,7 +38,6 @@ __version__ = get_version()
 import logging  # noqa: E402
 import os  # noqa
 from glob import glob  # noqa
-from pathlib import Path  # noqa
 
 log = logging.getLogger("pandoraspacecraft")
 
